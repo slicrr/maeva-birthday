@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Maëva ♡</title>
+
+<style>
+:root {
+  --pink: #f5d5e2;
+  --rose: #c46f92;
+  --dark: #75465c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--dark);
+  background: linear-gradient(145deg, #fff8fb, #f7dce8, #fff7fa);
+  overflow-x: hidden;
+}
+
+main {
+  width: min(94%, 760px);
+  min-height: 100vh;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  padding: 26px 0;
+}
+
+.panel {
+  width: 100%;
+  text-align: center;
+  padding: clamp(22px, 6vw, 46px);
+  border: 1px solid white;
+  border-radius: 30px;
+  background: #ffffffdc;
+  box-shadow: 0 20px 60px #a95b7b20;
+  backdrop-filter: blur(8px);
+}
+
+h1 {
+  font-weight: normal;
+  color: #a94f78;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  margin: 12px 0;
+}
+
+p {
+  font-size: clamp(1rem, 3vw, 1.12rem);
+  line-height: 1.8;
+}
+
+.eyebrow {
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #b87994;
+}
+
+button {
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #d58aaa, #b95e85);
+  color: white;
+  padding: 14px 28px;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #b85f8535;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Pink lilies decoration */
+
+.flower {
+  width: 160px;
+  height: 150px;
+  margin: 0 auto 15px;
+  position: relative;
+  animation: flowerSway 4s ease-in-out infinite;
+}
+
+.petal {
+  position: absolute;
+  width: 44px;
+  height: 94px;
+  left: 58px;
+  top: 10px;
+  border-radius: 90% 15% 90% 15%;
+  transform-origin: 50% 88%;
+  background: linear-gradient(145deg, #fff0f6, #e98eae 65%, #c85f87);
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.flower::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #dca64f;
+  left: 72px;
+  top: 73px;
+}
+
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 64px;
+  background: #7d9f72;
+  left: 78px;
+  top: 93px;
+}
+
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* 3D Card */
+
+.card-stage {
+  perspective: 1500px;
+  width: min(100%, 440px);
+  height: 560px;
+  margin: 30px auto 12px;
+}
+
+.card {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.35s cubic-bezier(.2,.72,.18,1);
+  cursor: pointer;
+}
+
+.card.open {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 22px;
+  border: 1px solid #e8b8cb;
+  box-shadow: 0 18px 45px #a95b7b28;
+  overflow: hidden;
+}
+
+/* Card front */
+
+.front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(140deg, #fffafd, #f4cddd);
+}
+
+.front::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #e5aec5;
+  border-radius: 14px;
+}
+
+.envelope {
+  width: 75%;
+  height: 190px;
+  position: relative;
+  background: linear-gradient(145deg, #fff9fc, #f1c7d9);
+  border: 1px solid #e9b5ca;
+  box-shadow: 0 8px 20px #a95b7b20;
+  display: grid;
+  place-items: center;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(35deg, transparent 49.5%, #e8b5c9 50%, transparent 50.7%),
+    linear-gradient(-35deg, transparent 49.5%, #e8b5c9 50%, transparent 50.7%);
+}
+
+.seal {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #c66f94;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  z-index: 1;
+  box-shadow: 0 4px 12px #9f496d40;
+}
+
+.front h2 {
+  font-weight: normal;
+  color: #a94f78;
+  font-size: 1.8rem;
+  margin: 22px 0 8px;
+  z-index: 1;
+}
+
+/* Card back */
+
+.back {
+  transform: rotateY(180deg);
+  background: #fff5f9;
+  padding: 9px;
+}
+
+.back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.tap {
+  font-size: .82rem;
+  color: #b87994;
+  margin-top: 12px;
+}
+
+/* Fireworks */
+
+.spark {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 20px;
+  animation: burst 2.4s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) scale(.3);
+  }
+  15% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x),var(--y)) scale(1.4) rotate(140deg);
+  }
+}
+
+.message {
+  margin-top: 22px;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:540px) {
+  .card-stage {
+    height: 510px;
+  }
+
+  .envelope {
+    height: 160px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- WELCOME SCREEN -->
+
+<section class="panel" id="intro">
+
+  <div class="flower">
+    <span class="stem"></span>
+    <i class="petal"></i>
+    <i class="petal"></i>
+    <i class="petal"></i>
+    <i class="petal"></i>
+    <i class="petal"></i>
+    <i class="petal"></i>
+  </div>
+
+  <div class="eyebrow">A little something, just for you</div>
+
+  <h1>For you, Maëva ♡</h1>
+
+  <p>
+    I wish I could be right next to you today,
+    holding your hand and seeing your beautiful
+    smile in person. Until I can, I wanted to
+    make you something special.
+  </p>
+
+  <p>
+    Thank you for every laugh, every call, and
+    every little moment that makes the distance
+    between us feel smaller. You make my days
+    brighter in ways you probably don't even realise.
+  </p>
+
+  <p>
+    I'm so grateful that our paths crossed,
+    and I can't wait for all the memories we
+    still have ahead of us. There's one last
+    surprise waiting for you… ♡
+  </p>
+
+  <button id="ready">I'm ready</button>
+
+</section>
+
+
+<!-- SURPRISE SCREEN -->
+
+<section class="panel hidden" id="reveal">
+
+  <div class="eyebrow">A little secret</div>
+
+  <h1>Something special awaits…</h1>
+
+  <p>I've been keeping this one just for you.</p>
+
+  <div class="card-stage">
+
+    <div class="card" id="card"
+         role="button" tabindex="0"
+         aria-label="Turn over the birthday card">
+
+      <!-- FRONT -->
+
+      <div class="face front">
+
+        <div class="envelope">
+          <div class="seal">♡</div>
+        </div>
+
+        <h2>Open your surprise ♡</h2>
+
+        <div class="eyebrow">
+          Tap to reveal your birthday surprise
+        </div>
+
+      </div>
+
+
+      <!-- BACK -->
+
+      <div class="face back">
+
+        <img
+          src="images/disney-reveal.png"
+          alt="Pink birthday card with Disneyland castle, lilies and fireworks">
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="tap">Tap the card again to close it</div>
+
+  <div id="message" class="message hidden">
+
+    <p>
+      One magical day, just the two of us.
+      We'll explore, laugh, and make memories
+      that belong only to us.
+    </p>
+
+    <p>
+      <strong>Happy Birthday, Maëva. I love you. ♡</strong>
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<script>
+const intro = document.getElementById("intro");
+const reveal = document.getElementById("reveal");
+const card = document.getElementById("card");
+const message = document.getElementById("message");
+
+document.getElementById("ready").onclick = () => {
+  intro.classList.add("hidden");
+  reveal.classList.remove("hidden");
+};
+
+function flipCard() {
+  card.classList.toggle("open");
+
+  const opened = card.classList.contains("open");
+
+  message.classList.toggle("hidden", !opened);
+
+  if (opened) {
+    fireworks();
+  }
+}
+
+card.addEventListener("click", flipCard);
+
+card.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    flipCard();
+  }
+});
+
+function fireworks() {
+
+  const symbols = ["✦", "♡", "✧", "✨", "♥"];
+
+  for (let i = 0; i < 55; i++) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "spark";
+
+    sparkle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    sparkle.style.left = (5 + Math.random() * 90) + "vw";
+    sparkle.style.top = (20 + Math.random() * 65) + "vh";
+
+    sparkle.style.setProperty(
+      "--x",
+      (Math.random() * 240 - 120) + "px"
+    );
+
+    sparkle.style.setProperty(
+      "--y",
+      (-80 - Math.random() * 210) + "px"
+    );
+
+    sparkle.style.animationDelay =
+      (Math.random() * .7) + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
