@@ -85,59 +85,33 @@ button:hover {
   display: none !important;
 }
 
-/* Pink lilies decoration */
+/* Realistic pink lilies */
 
 .flower {
-  width: 160px;
-  height: 150px;
-  margin: 0 auto 15px;
-  position: relative;
-  animation: flowerSway 4s ease-in-out infinite;
+  width: 100%;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.petal {
-  position: absolute;
-  width: 44px;
-  height: 94px;
-  left: 58px;
-  top: 10px;
-  border-radius: 90% 15% 90% 15%;
-  transform-origin: 50% 88%;
-  background: linear-gradient(145deg, #fff0f6, #e98eae 65%, #c85f87);
+.lily-image {
+  display: block;
+  width: min(230px, 75%);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px #c46f9230);
+  animation: lilyFloat 4s ease-in-out infinite;
 }
 
-.petal:nth-child(1) { transform: rotate(0deg); }
-.petal:nth-child(2) { transform: rotate(60deg); }
-.petal:nth-child(3) { transform: rotate(120deg); }
-.petal:nth-child(4) { transform: rotate(180deg); }
-.petal:nth-child(5) { transform: rotate(240deg); }
-.petal:nth-child(6) { transform: rotate(300deg); }
-
-.flower::after {
-  content: "";
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: #dca64f;
-  left: 72px;
-  top: 73px;
+@keyframes lilyFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
 }
-
-.stem {
-  position: absolute;
-  width: 5px;
-  height: 64px;
-  background: #7d9f72;
-  left: 78px;
-  top: 93px;
-}
-
-@keyframes flowerSway {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
-}
-
 /* 3D Card */
 
 .card-stage {
@@ -303,15 +277,11 @@ button:hover {
 <section class="panel" id="intro">
 
   <div class="flower">
-    <span class="stem"></span>
-    <i class="petal"></i>
-    <i class="petal"></i>
-    <i class="petal"></i>
-    <i class="petal"></i>
-    <i class="petal"></i>
-    <i class="petal"></i>
-  </div>
-
+  <img
+    src="images/pink-lilies.webp"
+    alt="Beautiful pink lilies"
+    class="lily-image">
+</div>
   <div class="eyebrow">A little something, just for you</div>
 
   <h1>For you, Maëva ♡</h1>
