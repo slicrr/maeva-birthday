@@ -1,16 +1,19 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce7">
 <title>A Little Surprise for Maëva ♡</title>
 
 <style>
 :root {
-  --pink: #f5d5e2;
-  --rose: #c46f92;
-  --dark: #75465c;
+  --pink: #f8dce7;
+  --rose: #ce829f;
+  --dark: #795064;
+  --light: #fff9fc;
 }
 
 * {
@@ -22,7 +25,9 @@ body {
   min-height: 100vh;
   font-family: Georgia, serif;
   color: var(--dark);
-  background: linear-gradient(145deg, #fff8fb, #f7dce8, #fff7fa);
+  background:
+    radial-gradient(ellipse at 15% 15%, #ffffff 0, transparent 40%),
+    linear-gradient(145deg, #fff8fb, #f7dce8, #fff6fa);
   overflow-x: hidden;
 }
 
@@ -32,34 +37,39 @@ main {
   margin: auto;
   display: grid;
   place-items: center;
-  padding: 26px 0;
+  padding: 35px 0;
 }
 
 .panel {
   width: 100%;
   text-align: center;
   padding: clamp(22px, 6vw, 46px);
-  border: 1px solid white;
+  border: 1px solid #ffffff;
   border-radius: 30px;
-  background: #ffffffdc;
+  background: #ffffffdf;
   box-shadow: 0 20px 60px #a95b7b20;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  animation: appear 1s ease;
+}
+
+.hidden {
+  display: none !important;
 }
 
 h1 {
   font-weight: normal;
   color: #a94f78;
   font-size: clamp(2rem, 7vw, 3.2rem);
-  margin: 12px 0;
+  margin: 15px 0;
 }
 
 p {
   font-size: clamp(1rem, 3vw, 1.12rem);
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .eyebrow {
-  font-size: .78rem;
+  font-size: .76rem;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: #b87994;
@@ -68,221 +78,175 @@ p {
 button {
   border: 0;
   border-radius: 99px;
-  background: linear-gradient(135deg, #d58aaa, #b95e85);
+  background: linear-gradient(135deg, #d995b0, #bd6b8e);
   color: white;
-  padding: 14px 28px;
+  padding: 15px 32px;
   font: inherit;
+  font-size: 1rem;
   cursor: pointer;
-  box-shadow: 0 8px 20px #b85f8535;
-  transition: .25s;
+  box-shadow: 0 8px 22px #b85f8535;
+  transition: transform .3s, box-shadow .3s;
 }
 
 button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #b85f8540;
 }
 
-.hidden {
-  display: none !important;
-}
+/* Lilies */
 
-/* Realistic pink lilies */
-
-.flower {
-  width: 100%;
-  margin: 0 auto 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.flower-container {
+  width: min(100%, 340px);
+  margin: 0 auto 5px;
+  animation: flowerFloat 5s ease-in-out infinite;
 }
 
 .lily-image {
   display: block;
-  width: min(230px, 75%);
+  width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px #c46f9230);
-  animation: lilyFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 15px #c46f9230);
 }
 
-@keyframes lilyFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-/* 3D Card */
-
-.card-stage {
-  perspective: 1500px;
-  width: min(100%, 440px);
-  height: 560px;
-  margin: 30px auto 12px;
+@keyframes flowerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
 }
 
-.card {
-  height: 100%;
-  width: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 1.35s cubic-bezier(.2,.72,.18,1);
-  cursor: pointer;
+/* Surprise */
+
+.surprise-title {
+  margin-bottom: 5px;
 }
 
-.card.open {
-  transform: rotateY(180deg);
-}
-
-.face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border-radius: 22px;
-  border: 1px solid #e8b8cb;
-  box-shadow: 0 18px 45px #a95b7b28;
+.gif-frame {
+  width: min(100%, 480px);
+  margin: 28px auto 20px;
   overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 14px 40px #a95b7b25;
+  background: #f5c0b4;
+  animation: revealImage 1.2s ease both;
 }
 
-/* Card front */
-
-.front {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-  background: linear-gradient(140deg, #fffafd, #f4cddd);
-}
-
-.front::before {
-  content: "";
-  position: absolute;
-  inset: 13px;
-  border: 1px solid #e5aec5;
-  border-radius: 14px;
-}
-
-.envelope {
-  width: 75%;
-  height: 190px;
-  position: relative;
-  background: linear-gradient(145deg, #fff9fc, #f1c7d9);
-  border: 1px solid #e9b5ca;
-  box-shadow: 0 8px 20px #a95b7b20;
-  display: grid;
-  place-items: center;
-}
-
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(35deg, transparent 49.5%, #e8b5c9 50%, transparent 50.7%),
-    linear-gradient(-35deg, transparent 49.5%, #e8b5c9 50%, transparent 50.7%);
-}
-
-.seal {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #c66f94;
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 25px;
-  z-index: 1;
-  box-shadow: 0 4px 12px #9f496d40;
-}
-
-.front h2 {
-  font-weight: normal;
-  color: #a94f78;
-  font-size: 1.8rem;
-  margin: 22px 0 8px;
-  z-index: 1;
-}
-
-/* Card back */
-
-.back {
-  transform: rotateY(180deg);
-  background: #fff5f9;
-  padding: 9px;
-}
-
-.back img {
+.gif-frame img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 14px;
-}
-
-.tap {
-  font-size: .82rem;
-  color: #b87994;
-  margin-top: 12px;
-}
-
-/* Fireworks */
-
-.spark {
-  position: fixed;
-  z-index: 5;
-  pointer-events: none;
-  font-size: 20px;
-  animation: burst 2.4s ease-out forwards;
-}
-
-@keyframes burst {
-  0% {
-    opacity: 0;
-    transform: translate(0,0) scale(.3);
-  }
-  15% { opacity: 1; }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x),var(--y)) scale(1.4) rotate(140deg);
-  }
+  height: auto;
 }
 
 .message {
-  margin-top: 22px;
-  animation: fadeIn 2s ease;
+  max-width: 520px;
+  margin: 25px auto 0;
+  animation: messageAppear 2s ease both;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+.signature {
+  color: #ad6383;
+  font-size: 1.15rem;
+}
+
+.heart {
+  color: #d78aa9;
+  font-size: 1.3rem;
+  margin-top: 15px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes revealImage {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes messageAppear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating decorations */
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  color: #d994b0;
+  opacity: .6;
+  animation: sparkleFloat 6s ease-in-out infinite;
+  z-index: -1;
+}
+
+.sparkle:nth-child(1) {
+  top: 12%;
+  left: 8%;
+}
+
+.sparkle:nth-child(2) {
+  top: 25%;
+  right: 9%;
+  animation-delay: 2s;
+}
+
+.sparkle:nth-child(3) {
+  bottom: 15%;
+  left: 12%;
+  animation-delay: 3s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { transform: translateY(0) scale(.8); opacity: .3; }
+  50% { transform: translateY(-18px) scale(1.2); opacity: .8; }
+}
+
 @media(max-width:540px) {
-  .card-stage {
-    height: 510px;
+  main {
+    padding: 18px 0;
   }
 
-  .envelope {
-    height: 160px;
+  .panel {
+    border-radius: 24px;
+  }
+
+  .flower-container {
+    width: min(100%, 290px);
   }
 }
 </style>
 </head>
 
 <body>
+
+<div class="sparkle">✧</div>
+<div class="sparkle">♡</div>
+<div class="sparkle">✦</div>
+
 <main>
 
-<!-- WELCOME SCREEN -->
+<!-- WELCOME -->
 
 <section class="panel" id="intro">
 
-  <div class="flower">
-  <img
-    src="./images/pink-lilies.webp"
-    alt="Beautiful pink lilies"
-    class="lily-image">
-</div>
-  <div class="eyebrow">A little something, just for you</div>
+  <div class="flower-container">
+    <img
+      src="./images/pink-lilies.png"
+      alt="Beautiful pink lilies"
+      class="lily-image">
+  </div>
+
+  <div class="eyebrow">
+    A little something, just for you
+  </div>
 
   <h1>For you, Maëva ♡</h1>
 
@@ -303,64 +267,41 @@ button:hover {
   <p>
     I'm so grateful that our paths crossed,
     and I can't wait for all the memories we
-    still have ahead of us. There's one last
-    surprise waiting for you… ♡
+    still have ahead of us.
   </p>
 
-  <button id="ready">I'm ready</button>
+  <p>
+    There's a little surprise waiting for you… ♡
+  </p>
+
+  <button id="ready">I'm ready ♡</button>
 
 </section>
 
 
-<!-- SURPRISE SCREEN -->
+<!-- BIRTHDAY SURPRISE -->
 
 <section class="panel hidden" id="reveal">
 
-  <div class="eyebrow">A little secret</div>
-
-  <h1>Something special awaits…</h1>
-
-  <p>I've been keeping this one just for you.</p>
-
-  <div class="card-stage">
-
-    <div class="card" id="card"
-         role="button" tabindex="0"
-         aria-label="Turn over the birthday card">
-
-      <!-- FRONT -->
-
-      <div class="face front">
-
-        <div class="envelope">
-          <div class="seal">♡</div>
-        </div>
-
-        <h2>Open your surprise ♡</h2>
-
-        <div class="eyebrow">
-          Tap to reveal your birthday surprise
-        </div>
-
-      </div>
-
-
-      <!-- BACK -->
-
-      <div class="face back">
-
-        <img
-  src="./images/disney-castle.gif"
-  alt="Disneyland Paris castle with fireworks">
-      </div>
-
-    </div>
-
+  <div class="eyebrow">
+    A little secret, made with love
   </div>
 
-  <div class="tap">Tap the card again to close it</div>
+  <h1 class="surprise-title">
+    Happy Birthday, Maëva ♡
+  </h1>
 
-  <div id="message" class="message hidden">
+  <p>
+    I have something magical to show you…
+  </p>
+
+  <div class="gif-frame">
+    <img
+      src="./images/birthday-envelope.gif"
+      alt="A magical birthday envelope revealing Disneyland Paris">
+  </div>
+
+  <div class="message">
 
     <p>
       One magical day, just the two of us.
@@ -369,8 +310,15 @@ button:hover {
     </p>
 
     <p>
-      <strong>Happy Birthday, Maëva. I love you. ♡</strong>
+      I hope this little surprise makes you smile
+      as much as you make me smile.
     </p>
+
+    <p class="signature">
+      Happy Birthday, beautiful. ♡
+    </p>
+
+    <div class="heart">♡ ♡ ♡</div>
 
   </div>
 
@@ -381,69 +329,16 @@ button:hover {
 <script>
 const intro = document.getElementById("intro");
 const reveal = document.getElementById("reveal");
-const card = document.getElementById("card");
-const message = document.getElementById("message");
 
-document.getElementById("ready").onclick = () => {
+document.getElementById("ready").addEventListener("click", () => {
   intro.classList.add("hidden");
   reveal.classList.remove("hidden");
-};
 
-function flipCard() {
-  card.classList.toggle("open");
-
-  const opened = card.classList.contains("open");
-
-  message.classList.toggle("hidden", !opened);
-
-  if (opened) {
-    fireworks();
-  }
-}
-
-card.addEventListener("click", flipCard);
-
-card.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    flipCard();
-  }
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 });
-
-function fireworks() {
-
-  const symbols = ["✦", "♡", "✧", "✨", "♥"];
-
-  for (let i = 0; i < 55; i++) {
-
-    const sparkle = document.createElement("span");
-
-    sparkle.className = "spark";
-
-    sparkle.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
-
-    sparkle.style.left = (5 + Math.random() * 90) + "vw";
-    sparkle.style.top = (20 + Math.random() * 65) + "vh";
-
-    sparkle.style.setProperty(
-      "--x",
-      (Math.random() * 240 - 120) + "px"
-    );
-
-    sparkle.style.setProperty(
-      "--y",
-      (-80 - Math.random() * 210) + "px"
-    );
-
-    sparkle.style.animationDelay =
-      (Math.random() * .7) + "s";
-
-    document.body.appendChild(sparkle);
-
-    setTimeout(() => sparkle.remove(), 3000);
-  }
-}
 </script>
 
 </body>
