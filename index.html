@@ -1,6 +1,7 @@
 
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,11 +144,19 @@
     }
 
     .message {
-      max-width: 410px;
+      max-width: 420px;
       margin: 0 auto 25px;
       font-size: 16px;
-      line-height: 1.8;
+      line-height: 1.85;
       color: #80566a;
+    }
+
+    .message p {
+      margin: 0 0 16px;
+    }
+
+    .message p:last-child {
+      margin-bottom: 0;
     }
 
     .button {
@@ -238,8 +247,15 @@
       line-height: 1.7;
     }
 
-    .heart {
+    .love-line {
       margin-top: 20px;
+      color: var(--dark);
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .heart {
+      margin-top: 12px;
       color: var(--rose);
       font-size: 22px;
     }
@@ -297,11 +313,41 @@
 
       <h1>Happy Birthday, Maëva ♡</h1>
 
-      <p class="message">
-        Today is all about you, and I wanted to make
-        something a little special for your day.
-        I hope this brings a smile to your face. ♡
-      </p>
+      <div class="message">
+        <p>
+          Today is your special day, and even though I can't be
+          there beside you to celebrate it just yet, I wanted
+          to make something special for you.
+        </p>
+
+        <p>
+          I hope you know how much you mean to me. You have
+          brought so many smiles into my days, and even the
+          smallest moments we share can make me genuinely happy.
+          I love the way you make me laugh, the little things
+          about you, and simply the fact that I get to have you
+          in my life.
+        </p>
+
+        <p>
+          I wish I could be there to give you a hug and celebrate
+          with you in person, but until that day comes, I hope
+          this little surprise reminds you how special you are
+          to me.
+        </p>
+
+        <p>
+          I'm so grateful for you, and I'm really looking forward
+          to everything that is still waiting for us. All the
+          little adventures, the laughter, the moments together
+          and the memories we haven't made yet.
+        </p>
+
+        <p>
+          You deserve to feel loved, appreciated and happy,
+          today and every day. ♡
+        </p>
+      </div>
 
       <button class="button" onclick="showScreen('teaser')">
         I'm ready ♡
@@ -359,7 +405,9 @@
         but I already have my favourite one right next to me. ♡
       </p>
 
-      <div class="heart">♡</div>
+      <p class="love-line">
+        I love you. ♡
+      </p>
 
     </section>
 
@@ -377,8 +425,6 @@
     function revealSurprise() {
       const gif = document.getElementById("disneyGif");
 
-      // Load the GIF only when she opens the surprise.
-      // This lets the animation begin at the right moment.
       gif.src = "./images/disney-castle.gif";
 
       showScreen("reveal");
