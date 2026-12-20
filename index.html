@@ -1,345 +1,389 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8dce7">
-<title>A Little Surprise for Maëva ♡</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5d5e2">
+  <title>For Maëva ♡</title>
 
-<style>
-:root {
-  --pink: #f8dce7;
-  --rose: #ce829f;
-  --dark: #795064;
-  --light: #fff9fc;
-}
+  <style>
+    :root {
+      --pink: #f5d5e2;
+      --rose: #c46f92;
+      --dark: #75465c;
+      --light: #fff9fc;
+      --soft: #fcebf2;
+    }
 
-* {
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  color: var(--dark);
-  background:
-    radial-gradient(ellipse at 15% 15%, #ffffff 0, transparent 40%),
-    linear-gradient(145deg, #fff8fb, #f7dce8, #fff6fa);
-  overflow-x: hidden;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 15% 15%, #fff8fb 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #f7cbdc 0, transparent 40%),
+        linear-gradient(135deg, #fceaf1, #f5d5e2, #fbeef4);
+      overflow-x: hidden;
+    }
 
-main {
-  width: min(94%, 760px);
-  min-height: 100vh;
-  margin: auto;
-  display: grid;
-  place-items: center;
-  padding: 35px 0;
-}
+    .sparkle {
+      position: fixed;
+      color: #d99ab3;
+      opacity: 0.55;
+      pointer-events: none;
+      animation: twinkle 3s ease-in-out infinite;
+    }
 
-.panel {
-  width: 100%;
-  text-align: center;
-  padding: clamp(22px, 6vw, 46px);
-  border: 1px solid #ffffff;
-  border-radius: 30px;
-  background: #ffffffdf;
-  box-shadow: 0 20px 60px #a95b7b20;
-  backdrop-filter: blur(10px);
-  animation: appear 1s ease;
-}
+    .sparkle:nth-child(1) {
+      top: 10%;
+      left: 9%;
+      font-size: 22px;
+    }
 
-.hidden {
-  display: none !important;
-}
+    .sparkle:nth-child(2) {
+      top: 19%;
+      right: 12%;
+      font-size: 17px;
+      animation-delay: 1s;
+    }
 
-h1 {
-  font-weight: normal;
-  color: #a94f78;
-  font-size: clamp(2rem, 7vw, 3.2rem);
-  margin: 15px 0;
-}
+    .sparkle:nth-child(3) {
+      bottom: 13%;
+      left: 14%;
+      font-size: 19px;
+      animation-delay: 1.5s;
+    }
 
-p {
-  font-size: clamp(1rem, 3vw, 1.12rem);
-  line-height: 1.85;
-}
+    .sparkle:nth-child(4) {
+      bottom: 20%;
+      right: 9%;
+      font-size: 24px;
+      animation-delay: 0.5s;
+    }
 
-.eyebrow {
-  font-size: .76rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #b87994;
-}
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scale(1.15);
+      }
+    }
 
-button {
-  border: 0;
-  border-radius: 99px;
-  background: linear-gradient(135deg, #d995b0, #bd6b8e);
-  color: white;
-  padding: 15px 32px;
-  font: inherit;
-  font-size: 1rem;
-  cursor: pointer;
-  box-shadow: 0 8px 22px #b85f8535;
-  transition: transform .3s, box-shadow .3s;
-}
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      padding: 36px 25px;
+      text-align: center;
+      background: rgba(255, 249, 252, 0.91);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 27px;
+      box-shadow: 0 18px 55px rgba(139, 76, 105, 0.14);
+      backdrop-filter: blur(8px);
+      animation: appear 0.8s ease both;
+    }
 
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 25px #b85f8540;
-}
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-/* Lilies */
+    .lilies {
+      display: block;
+      width: min(230px, 75%);
+      height: auto;
+      margin: 0 auto 15px;
+      filter: drop-shadow(0 8px 12px rgba(155, 86, 116, 0.13));
+      animation: float 4s ease-in-out infinite;
+    }
 
-.flower-container {
-  width: min(100%, 340px);
-  margin: 0 auto 5px;
-  animation: flowerFloat 5s ease-in-out infinite;
-}
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
 
-.lily-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 15px #c46f9230);
-}
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--rose);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
 
-@keyframes flowerFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
+    h1 {
+      margin: 0 0 17px;
+      font-size: clamp(29px, 7vw, 39px);
+      font-weight: normal;
+      line-height: 1.2;
+    }
 
-/* Surprise */
+    .message {
+      max-width: 410px;
+      margin: 0 auto 25px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #80566a;
+    }
 
-.surprise-title {
-  margin-bottom: 5px;
-}
+    .button {
+      display: inline-block;
+      min-width: 190px;
+      padding: 14px 25px;
+      border: none;
+      border-radius: 30px;
+      background: var(--rose);
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(196, 111, 146, 0.23);
+      transition: transform 0.2s ease, background 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
 
-.gif-frame {
-  width: min(100%, 480px);
-  margin: 28px auto 20px;
-  overflow: hidden;
-  border-radius: 20px;
-  box-shadow: 0 14px 40px #a95b7b25;
-  background: #f5c0b4;
-  animation: revealImage 1.2s ease both;
-}
+    .button:hover {
+      background: #b65f83;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(196, 111, 146, 0.3);
+    }
 
-.gif-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+    .button:active {
+      transform: scale(0.97);
+    }
 
-.message {
-  max-width: 520px;
-  margin: 25px auto 0;
-  animation: messageAppear 2s ease both;
-}
+    .screen {
+      display: none;
+    }
 
-.signature {
-  color: #ad6383;
-  font-size: 1.15rem;
-}
+    .screen.active {
+      display: block;
+      animation: screenIn 0.75s ease both;
+    }
 
-.heart {
-  color: #d78aa9;
-  font-size: 1.3rem;
-  margin-top: 15px;
-}
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .envelope-icon {
+      margin: 13px 0 18px;
+      font-size: 65px;
+      line-height: 1.2;
+      filter: drop-shadow(0 5px 8px rgba(139, 76, 105, 0.12));
+    }
 
-@keyframes revealImage {
-  from {
-    opacity: 0;
-    filter: blur(10px);
-    transform: scale(.96);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: scale(1);
-  }
-}
+    .small-note {
+      margin: 0 auto 25px;
+      max-width: 360px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #80566a;
+    }
 
-@keyframes messageAppear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .birthday-gif {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      margin: 22px auto 24px;
+      border-radius: 17px;
+      box-shadow: 0 9px 25px rgba(117, 70, 92, 0.16);
+    }
 
-/* Floating decorations */
+    .ending {
+      max-width: 420px;
+      margin: 0 auto;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #80566a;
+    }
 
-.sparkle {
-  position: fixed;
-  pointer-events: none;
-  color: #d994b0;
-  opacity: .6;
-  animation: sparkleFloat 6s ease-in-out infinite;
-  z-index: -1;
-}
+    .princess-line {
+      margin: 23px auto 0;
+      max-width: 420px;
+      color: var(--rose);
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.7;
+    }
 
-.sparkle:nth-child(1) {
-  top: 12%;
-  left: 8%;
-}
+    .heart {
+      margin-top: 20px;
+      color: var(--rose);
+      font-size: 22px;
+    }
 
-.sparkle:nth-child(2) {
-  top: 25%;
-  right: 9%;
-  animation-delay: 2s;
-}
+    @media (max-width: 480px) {
+      body {
+        padding: 18px 13px;
+      }
 
-.sparkle:nth-child(3) {
-  bottom: 15%;
-  left: 12%;
-  animation-delay: 3s;
-}
+      .card {
+        padding: 29px 19px;
+        border-radius: 23px;
+      }
 
-@keyframes sparkleFloat {
-  0%, 100% { transform: translateY(0) scale(.8); opacity: .3; }
-  50% { transform: translateY(-18px) scale(1.2); opacity: .8; }
-}
+      .message,
+      .small-note,
+      .ending {
+        font-size: 15px;
+      }
 
-@media(max-width:540px) {
-  main {
-    padding: 18px 0;
-  }
+      .princess-line {
+        font-size: 16px;
+      }
+    }
 
-  .panel {
-    border-radius: 24px;
-  }
-
-  .flower-container {
-    width: min(100%, 290px);
-  }
-}
-</style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="sparkle">✧</div>
-<div class="sparkle">♡</div>
-<div class="sparkle">✦</div>
+  <div class="sparkle">✧</div>
+  <div class="sparkle">✦</div>
+  <div class="sparkle">✧</div>
+  <div class="sparkle">✦</div>
 
-<main>
+  <main class="card">
 
-<!-- WELCOME -->
+    <!-- SCREEN 1: WELCOME -->
+    <section id="welcome" class="screen active">
 
-<section class="panel" id="intro">
+      <img
+        class="lilies"
+        src="./images/pink-lilies.png"
+        alt="Pink lilies"
+      >
 
-  <div class="flower-container">
-    <img
-      src="./images/pink-lilies.png"
-      alt="Beautiful pink lilies"
-      class="lily-image">
-  </div>
+      <p class="eyebrow">A little something for you</p>
 
-  <div class="eyebrow">
-    A little something, just for you
-  </div>
+      <h1>Happy Birthday, Maëva ♡</h1>
 
-  <h1>For you, Maëva ♡</h1>
+      <p class="message">
+        Today is all about you, and I wanted to make
+        something a little special for your day.
+        I hope this brings a smile to your face. ♡
+      </p>
 
-  <p>
-    I wish I could be right next to you today,
-    holding your hand and seeing your beautiful
-    smile in person. Until I can, I wanted to
-    make you something special.
-  </p>
+      <button class="button" onclick="showScreen('teaser')">
+        I'm ready ♡
+      </button>
 
-  <p>
-    Thank you for every laugh, every call, and
-    every little moment that makes the distance
-    between us feel smaller. You make my days
-    brighter in ways you probably don't even realise.
-  </p>
-
-  <p>
-    I'm so grateful that our paths crossed,
-    and I can't wait for all the memories we
-    still have ahead of us.
-  </p>
-
-  <p>
-    There's a little surprise waiting for you… ♡
-  </p>
-
-  <button id="ready">I'm ready ♡</button>
-
-</section>
+    </section>
 
 
-<!-- BIRTHDAY SURPRISE -->
+    <!-- SCREEN 2: THE LITTLE SURPRISE -->
+    <section id="teaser" class="screen">
 
-<section class="panel hidden" id="reveal">
+      <p class="eyebrow">Just one more little thing...</p>
 
-  <div class="eyebrow">
-    A little secret, made with love
-  </div>
+      <div class="envelope-icon">💌</div>
 
-  <h1 class="surprise-title">
-    Happy Birthday, Maëva ♡
-  </h1>
+      <h1>A little surprise awaits</h1>
 
-  <p>
-    I have something magical to show you…
-  </p>
+      <p class="small-note">
+        I have something special I'd love to share with you.
+        So take a little moment, and open it when you're ready. ♡
+      </p>
 
-  <div class="gif-frame">
-    <img
-      src="./images/disney-castle.gif"
-      alt="A magical birthday envelope revealing Disneyland Paris">
-  </div>
+      <button class="button" onclick="revealSurprise()">
+        Open your surprise ♡
+      </button>
 
-  <div class="message">
+    </section>
 
-    <p>
-      One magical day, just the two of us.
-      We'll explore, laugh, and make memories
-      that belong only to us.
-    </p>
 
-    <p>
-      I hope this little surprise makes you smile
-      as much as you make me smile.
-    </p>
+    <!-- SCREEN 3: THE DISNEY REVEAL -->
+    <section id="reveal" class="screen">
 
-    <p class="signature">
-      Happy Birthday, beautiful. ♡
-    </p>
+      <p class="eyebrow">A little dream for us</p>
 
-    <div class="heart">♡ ♡ ♡</div>
+      <h1>Happy Birthday, beautiful ♡</h1>
 
-  </div>
+      <img
+        id="disneyGif"
+        class="birthday-gif"
+        alt="A magical birthday envelope revealing Disneyland Paris"
+      >
 
-</section>
+      <p class="ending">
+        One magical day, just the two of us.
+        We'll explore, laugh, enjoy every little moment
+        and make memories that we'll both remember.
+      </p>
 
-</main>
+      <p class="ending" style="margin-top: 15px;">
+        I already can't wait to experience it all with you.
+      </p>
 
-<script>
-const intro = document.getElementById("intro");
-const reveal = document.getElementById("reveal");
+      <p class="princess-line">
+        I can't wait to see the Disney princesses…
+        but I already have my favourite one right next to me. ♡
+      </p>
 
-document.getElementById("ready").addEventListener("click", () => {
-  intro.classList.add("hidden");
-  reveal.classList.remove("hidden");
+      <div class="heart">♡</div>
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
-</script>
+    </section>
+
+  </main>
+
+  <script>
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(screenId).classList.add("active");
+    }
+
+    function revealSurprise() {
+      const gif = document.getElementById("disneyGif");
+
+      // Load the GIF only when she opens the surprise.
+      // This lets the animation begin at the right moment.
+      gif.src = "./images/disney-castle.gif";
+
+      showScreen("reveal");
+    }
+  </script>
 
 </body>
 </html>
